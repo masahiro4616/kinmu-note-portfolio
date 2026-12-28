@@ -1,0 +1,18 @@
+PASS 201 keys
+PASS 192 exact
+PASS 5 differences
+PASS 重複
+PASS 転記なし
+PASS 原本なし
+PASS 無効値
+PASS leading zero retained
+PASS quoted comma and BOM
+PASS quoted newline
+PASS reject loadRows('受付番号,日付,件数\n1,2026-02-30,1')
+PASS reject loadRows('受付番号,日付,件数,件数\n1,2026-06-01,1,2')
+PASS reject parseCSV('a,b\n"x,y')
+PASS reject parseCSV('')
+PASS reject loadRows('受付番号,日付,件数\n1,2026-06-01')
+PASS formula neutralized
+PASS nine export lines plus header
+{"passed":17,"average_core_ms":5.8156788200000005,"sample_keys":201,"scope":"Node core only"}
