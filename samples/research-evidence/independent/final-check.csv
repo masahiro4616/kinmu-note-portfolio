@@ -1,0 +1,9 @@
+管理ID,名称,公式URL,参照URL,確認日,確認状態,確認不能理由,備考
+F01,机 青,,https://example.org/items/desk,2026-12-26,確認済,,"メーカー, 色青"
+F02,机 赤,,https://example.org/items/desk,2026-12-26,確認済,,色赤
+F03,架空A,https://example.com/a,,2026-12-28,ページ閲覧不可,403だった,参照無し
+F04,架空B,,https://example.org/search,2026-12-28,公式サイト不明,発見できず,理由あり
+F05,架空C,,https://user:pass@example.org/,2026-12-28,確認済,,認証情報入りの架空URL
+F06,架空D,,https://example.org/d,2026-04-31,確認済,,無効日付
+F07,架空E,,https://example.org/e,2026-12-28,確認済,,=2+2
+F08,架空F,,https://example.org/f,2026-12-28,掲載なし,,理由空欄

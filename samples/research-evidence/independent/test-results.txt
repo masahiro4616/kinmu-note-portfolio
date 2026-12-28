@@ -1,0 +1,10 @@
+PASS default v2 stays compatible with v1 heldout entry results
+PASS default retains old 9 primary and 3 clean
+PASS product mode exactly 6 primary
+PASS 1 partner-only row R0007
+PASS 5 no primary or partner (includes R0008 different color)
+PASS blank source always required even when reason provided
+PASS both missing-source and missing-reason in R0011
+PASS duplicate link original and duplicate both kept
+PASS optional still validates malformed supplied official URL
+RESULT 9/9 PASS; 6 primary + 1 partner-only = 7 review; 5 others; 12 rows kept. Revised after observing heldout v1 output: retest, not a fresh blind validation.

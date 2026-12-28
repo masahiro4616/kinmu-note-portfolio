@@ -1,0 +1,53 @@
+{
+  "asOf": "2026-12-28",
+  "rowCount": 30,
+  "primary": {
+    "D021": [
+      "DUP_EXACT"
+    ],
+    "D022": [
+      "DUP_EXACT"
+    ],
+    "D023": [
+      "DUP_VARIANT"
+    ],
+    "D024": [
+      "DUP_VARIANT"
+    ],
+    "D025": [
+      "REQUIRED_NAME"
+    ],
+    "D026": [
+      "OFFICIAL_URL_FORMAT"
+    ],
+    "D027": [
+      "SOURCE_REQUIRED"
+    ],
+    "D028": [
+      "REASON_REQUIRED"
+    ],
+    "D029": [
+      "DATE_FUTURE"
+    ],
+    "D030": [
+      "FORMULA_RISK"
+    ]
+  },
+  "partners": {
+    "D001": [
+      "D021"
+    ],
+    "D002": [
+      "D022"
+    ],
+    "D003": [
+      "D023"
+    ],
+    "D004": [
+      "D024"
+    ]
+  },
+  "normal_primary_issues": 0,
+  "originalIdRange": "D001..D030",
+  "limitations": "合成データ。D001-D004は重複相手タグのみ、削除しない。異常定義は実装開始前に固定。"
+}

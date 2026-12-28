@@ -1,0 +1,40 @@
+PASS fixture hash fixed
+PASS expected hash fixed
+PASS BOM and CRLF parse 30 rows
+PASS 無しBOM同一
+PASS UTF-8 no data loss
+PASS quoted multiline/escaped quote preserved
+PASS exact fixed primary 10 IDs and issue codes
+PASS 20 normal primary false positives zero
+PASS 4 linked normal rows marked only as partners
+PASS count conservation 30=20+10
+PASS inspection does not mutate original
+PASS audit CSV re-import count and IDs
+PASS export safe formula escaped only, no other mutation
+PASS csv export preserves 30 rows + header in exact order
+PASS comma quotes multiline
+PASS empty fields and trailing comma
+PASS trailing CR/LF no phantom row
+PASS reject unclosed quote
+PASS reject trailing chars after quote
+PASS reject quote inside plain
+PASS reject absent headers
+PASS reject duplicate header
+PASS reject extra unknown headers
+PASS reject ragged row
+PASS valid HTTP/HTTPS syntax
+PASS invalid protocol, creds, whitespace, backslash
+PASS fullwidth, spaces and company type normalize
+PASS date exact calendar and leap year
+PASS formula variants incl fullwidth and controls
+PASS every export column formula-safe
+PASS different companies same host no auto-merge, informational
+PASS invalid base date rejected
+PASS unknown can retain blank official with valid reason and source
+PASS state conflict flagged
+PASS edit retains row ID, stores history and leaves original clone intact
+PASS edit cannot change management ID
+PASS fixed schema output audit metadata ignored on reimport
+PASS max row guard
+PASS malformed UTF8 decoder rejects
+RESULT 39/39 PASS

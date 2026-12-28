@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>根拠チェック | リサーチ納品前点検</title>
+<style>
+:root{color-scheme:light;--ink:#132e42;--muted:#566b7e;--line:#dce4ea;--panel:#fff;--navy:#12324a;--blue:#076b8c;--bg:#f3f7fa;--warn:#974321;--warn-bg:#fff2e8;--good:#17684e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Yu Gothic",Meiryo,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}header{background:var(--navy);color:white;padding:29px 22px 32px}header>div,main{margin:auto;max-width:1010px}header small{display:block;font-weight:700;letter-spacing:.05em;color:#97dded}h1{font-size:clamp(26px,4vw,40px);margin:.2em 0}.lead{font-size:clamp(14px,2vw,16px);max-width:760px;margin:0;color:#e0eff4}main{padding:0 18px 32px}.banner{border:1px solid #a9d5df;background:#eaf8fc;color:#18495c;padding:10px 13px;border-radius:12px;margin:18px 0;font-size:13px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.steps span{padding:9px 8px;text-align:center;border:1px solid var(--line);border-radius:12px;font-size:13px;background:white;min-width:0}.steps b{color:var(--blue);margin-right:3px}.section{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 4px 16px #1830400b}h2{margin:0 0 8px;font-size:22px}h3{margin:6px 0;font-size:17px}.hint{color:var(--muted);font-size:13px;margin:4px 0 12px}.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.button,button{display:inline-flex;align-items:center;justify-content:center;gap:5px;font:inherit;font-size:15px;font-weight:700;padding:11px 15px;min-height:44px;border-radius:10px;border:1px solid #bfcfda;background:white;color:var(--ink);text-decoration:none;cursor:pointer}.primary{background:var(--blue);color:white;border-color:var(--blue)}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible, input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #5cc9e8;outline-offset:2px}input[type=file]{display:block;max-width:100%;margin:9px 0 4px}input,select,textarea{font:inherit;border:1px solid #b9cad6;border-radius:9px;padding:9px 11px;color:var(--ink);background:#fff;max-width:100%}.field{display:block;margin:10px 0}.field input:not([type=file]),.field select,.field textarea{width:100%;display:block;margin-top:4px}.field .date{width:180px!important}details{margin-top:12px}summary{font-size:14px;color:var(--blue);font-weight:700;cursor:pointer;padding:8px 0}textarea{width:100%;min-height:100px;resize:vertical}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.stat{border:1px solid var(--line);border-radius:12px;padding:12px 10px;min-width:0;background:#f8fbfd}.stat b{display:block;font-size:29px;line-height:1.25}.stat span{font-size:12px;color:var(--muted)}.stat.alert{background:var(--warn-bg);border-color:#f0c4a8}.stat.alert b{color:var(--warn)}.stat.good b{color:var(--good)}.filters{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.filters button{min-height:40px;font-size:13px;padding:8px 11px}.filters button[aria-pressed=true]{border-color:var(--blue);background:#e4f4fa;color:#064b67}.card-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.record{border:1px solid var(--line);border-radius:13px;padding:13px;overflow-wrap:anywhere;background:white}.record.bad{border-left:4px solid #d38258}.record.link{border-left:4px solid #7f98ab}.record h3{font-size:16px;margin:2px 0}.meta{font-size:12px;margin:0;color:var(--muted)}.pill{display:inline-block;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700;line-height:1.4;background:#e4f4eb;color:var(--good)}.pill.bad{background:var(--warn-bg);color:var(--warn)}.pill.link{background:#e8edf4;color:#405774}.issues{margin:9px 0;padding:0 0 0 18px;color:var(--warn);font-size:13px}.record .reason{font-size:13px;color:var(--muted);margin:8px 0}.record button{font-size:13px;min-height:38px;padding:7px 11px}.error{background:#fff1e8;color:#8c2800;padding:10px;border-radius:10px;font-weight:bold;overflow-wrap:anywhere}.status{color:var(--good);font-size:14px;font-weight:700}.boxed{padding:12px;border:1px dashed #bbccd6;border-radius:11px;overflow-wrap:anywhere}.boxed p{margin:4px 0;font-size:13px}.footer{font-size:12px;color:var(--muted);margin-top:18px}.hidden,[hidden]{display:none!important}dialog{border:1px solid #bfd2dd;border-radius:14px;padding:20px;width:min(600px,calc(100% - 24px));max-height:90dvh;overflow:auto;color:var(--ink)}dialog::backdrop{background:#122b40a6}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:6px}.dialog-head h2{font-size:19px}.dialog-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:620px){header{padding:20px 17px}main{padding:0 10px 22px}.section{padding:13px;border-radius:13px}h2{font-size:19px}.steps span{font-size:11px;padding:8px 3px}.stats{grid-template-columns:repeat(2,1fr);gap:7px}.card-list{grid-template-columns:1fr}.actions{align-items:stretch}.actions .primary{flex-grow:1}.actions button{min-height:44px}dialog{padding:14px}}
+</style></head>
+<body>
+<header><div><small>リサーチ納品前 · 品質管理デモ</small><h1>根拠チェック</h1><p class="lead">1つのリストを点検し、根拠の不足・重複候補を見える化。原本を消さず、確認するべき行だけを一覧にします。</p></div></header>
+<main>
+<div class="banner"><strong>ローカル処理のみ</strong>　CSVの内容を外部に送信しません。URLへのアクセス・会社の実在判定は行いません。</div>
+<nav class="steps" aria-label="操作手順"><span><b>01</b>読込み</span><span><b>02</b>点検・確認</span><span><b>03</b>出力</span></nav>
+<section class="section" aria-labelledby="input-title"><h2 id="input-title">1. CSVを読み込む</h2><p class="hint">初めてなら架空30行の見本を試してください。入力用テンプレートは固定8列です。</p>
+<div class="actions"><button class="primary" id="demo">架空の見本で試す</button><button id="template">空のテンプレートを保存</button></div>
+<label class="field">お持ちのCSV（UTF-8、5MB／5000行以内）<input type="file" id="file" accept=".csv,text/csv"></label>
+<label class="field">点検モード<select id="mode"><option value="company">企業向け：確認済の場合は公式URL必須</option><option value="product">商品・参照ページ向け：公式URL任意</option></select></label><p class="hint">どちらも参照URL必須です。公式URLを記載した場合はその形式も点検します。</p>
+<label class="field">確認日の基準日 <input class="date" type="date" id="asof" value="2026-12-28"></label>
+<details><summary>CSVテキストを貼り付ける</summary><label for="paste" class="hint">固定8列の見出しを含むCSV</label><textarea id="paste" placeholder="管理ID,名称,公式URL,参照URL,確認日,確認状態,確認不能理由,備考"></textarea><button id="parse">貼り付けたCSVを点検</button></details>
+<p class="status" id="status" role="status" aria-live="polite">まだデータを読み込んでいません。</p><p class="error" id="error" role="alert" hidden></p></section>
+<section class="section" id="results" hidden aria-labelledby="result-title"><h2 id="result-title">2. 点検する</h2><p class="hint" id="result-hint"></p>
+<div class="stats" aria-live="polite"><div class="stat"><b id="total">0</b><span>全データ行</span></div><div class="stat alert"><b id="primary">0</b><span>指摘あり</span></div><div class="stat good"><b id="clean">0</b><span>指摘なし（形式）</span></div><div class="stat"><b id="partners">0</b><span>相手タグのみ（指摘なし内）</span></div></div>
+<div class="boxed"><p><strong>重複候補</strong>は、先に現れた行を「相手タグ」、後から現れた行を「要確認」として表示します。先行行の正しさや同一企業とは断定しません。</p><p>指摘がなくても、URLの内容・名称・価格が真実であることは証明していません。</p></div>
+<div class="filters"><button data-filter="issues" aria-pressed="true">要確認</button><button data-filter="partners" aria-pressed="false">相手タグ</button><button data-filter="all" aria-pressed="false">すべて</button></div><div id="list" class="card-list"></div><p id="page-info" class="hint"></p><button id="more" hidden>続きを表示</button></section>
+<section class="section" id="output" hidden><h2>3. 出力する</h2><p class="hint">全行を検査結果とともに保存。危険な式の先頭には「'」を付け、表計算ソフトの式実行を防ぐ補助策を取ります。原本のファイルは変更しません。</p><div class="actions"><button id="export" class="primary">検査結果CSVを保存</button><button id="history">確認・修正履歴JSONを保存</button><button id="reset">原本の状態に戻す</button></div><p class="hint" id="history-status">修正 0 件</p></section>
+<p class="footer">自主制作MVP｜全事例は架空。業務利用時は作業条件と情報管理ルールを確認してください。検査は形式・候補の提示のみ。UTF-8以外の文字コードは未対応。再読み込みで画面内データが失われます。</p>
+</main>
+<dialog id="editor" aria-labelledby="edit-title"><div class="dialog-head"><h2 id="edit-title">確認・修正</h2><button id="close" aria-label="閉じる">閉じる</button></div><div id="edit-detail" class="boxed"></div><div id="edit-fields"></div><div class="dialog-foot"><button id="save" class="primary">修正を反映して再点検</button><button id="cancel">変更せず閉じる</button></div></dialog>
+<script>/* Browser + Node compatible, pure local format checker. */
+const Evidence = (() => {
+  'use strict';
+  const fields=['管理ID','名称','公式URL','参照URL','確認日','確認状態','確認不能理由','備考'];
+  const audit=['検査行ID','指摘コード','指摘理由','候補相手','注意メモ'];
+  const statuses=['確認済','未確認','掲載なし','公式サイト不明','ページ閲覧不可'];
+  const messages={
+    REQUIRED_ID:'管理IDが空欄',ID_DUP:'管理IDが重複',REQUIRED_NAME:'名称が空欄',
+    OFFICIAL_URL_REQUIRED:'確認済だが公式URLが空欄',OFFICIAL_URL_FORMAT:'公式URLの形式を確認',
+    SOURCE_REQUIRED:'参照URLが空欄',SOURCE_URL_FORMAT:'参照URLの形式を確認',
+    DATE_REQUIRED:'確認日が空欄',DATE_INVALID:'確認日の形式・日付を確認',DATE_FUTURE:'確認日が基準日より未来',
+    STATUS_INVALID:'確認状態が規定外',REASON_REQUIRED:'未確認等の理由が空欄',STATE_CONFLICT:'確認済だが確認不能理由がある',
+    DUP_EXACT:'名称・公式URLが一致する重複候補（同一とは未確定）',
+    DUP_VARIANT:'法人表記・空白等の正規化名とホストが一致する候補（同一とは未確定）',
+    FORMULA_RISK:'表計算式として実行され得るセル。CSV出力時に文字列化'
+  };
+  function parseCsv(text){
+    if(typeof text!=='string') throw Error('CSVテキストを指定してください');
+    text=text.replace(/^\uFEFF/,'');
+    if(text.length>5000000)throw Error('CSVは5MB以内で指定してください');
+    const rows=[]; let row=[],f='',mode=0; // 0 start,1 plain,2 quoted,3 closed
+    const push=()=>{row.push(f);f='';mode=0;};
+    const line=()=>{push();rows.push(row);row=[];if(rows.length>5001)throw Error('データは5000行までです');};
+    for(let i=0;i<text.length;i++){
+      const c=text[i];
+      if(mode===2){if(c==='"'){if(text[i+1]==='"'){f+='"';i++;}else mode=3;}else f+=c;continue;}
+      if(c===',' ){push();continue;}
+      if(c==='\r'||c==='\n'){if(c==='\r'&&text[i+1]==='\n')i++;line();continue;}
+      if(mode===3)throw Error('閉じ引用符の直後に余分な文字があります（行 '+(rows.length+1)+'）');
+      if(c==='"'){if(mode!==0)throw Error('引用符の位置が不正です（行 '+(rows.length+1)+'）');mode=2;continue;}
+      mode=1;f+=c;
+    }
+    if(mode===2)throw Error('閉じていない引用符があります');
+    if(row.length||f||mode!==0)line();
+    return rows;
+  }
+  function importCsv(text){
+    const rows=parseCsv(text);
+    if(!rows.length)throw Error('CSVが空です');
+    const header=rows.shift();
+    if(new Set(header).size!==header.length)throw Error('見出し名が重複しています');
+    const missing=fields.filter(h=>!header.includes(h));
+    if(missing.length)throw Error('不足する見出し：'+missing.join('、'));
+    if(header.some(h=>!fields.includes(h)&&!audit.includes(h)))throw Error('テンプレート以外の列があります。元のCSVを保持し、指定8列のコピーを使用してください。');
+    if(rows.some(r=>r.length!==header.length))throw Error('見出しとデータの列数が一致しない行があります。原本を修正して再読込みしてください。');
+    return rows.map((r,i)=>({key:'R'+String(i+1).padStart(4,'0'),values:fields.map(h=>r[header.indexOf(h)])}));
+  }
+  function unsafe(value){
+    const s=String(value??'').normalize('NFKC');
+    return /^[\t\r\n]/.test(s)||/^[\s\u200b\uFEFF]*[=+\-@]/u.test(s);
+  }
+  const safeCell=v=>unsafe(v)?"'"+v:String(v??'');
+  const csvQuote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const csv=(rows,{bom=true,safe=true}={})=>(bom?'\uFEFF':'')+rows.map(r=>r.map(x=>csvQuote(safe?safeCell(x):x)).join(',')).join('\r\n')+'\r\n';
+  function dateOK(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+'T00:00:00Z');return !isNaN(d.getTime())&&d.toISOString().slice(0,10)===s;}
+  function urlInfo(s){
+    s=String(s).trim();if(!/^https?:\/\//i.test(s)||/[\s\\]/u.test(s))return null;
+    try{let u=new URL(s);if(!['http:','https:'].includes(u.protocol)||!u.hostname||!u.hostname.includes('.')||u.username||u.password)return null;return {host:u.hostname.toLowerCase().replace(/^www\./,'').replace(/\.$/,''),url:u.href.replace(/#.*$/,'').replace(/\/$/,'')};}catch{return null;}
+  }
+  function nameNorm(s){return s.normalize('NFKC').replace(/株式会社|有限会社|合同会社|\(株\)|\(有\)|\(同\)/g,'').replace(/[\s\u200B]/gu,'').toLowerCase();}
+  function inspect(records,asOf,options={}){
+    const officialRequired=options.officialRequired!==false;
+    if(!dateOK(asOf))throw Error('基準日は正しい日付を指定してください');
+    const entries=records.map(r=>({key:r.key,values:r.values.slice(),issues:[],partners:[],notes:[]}));
+    const ids=new Map(), exact=new Map(), variants=new Map(), hosts=new Map();
+    const add=(r,c,field)=>{const reason=messages[c]+(field?'（'+field+'）':'');if(!r.issues.some(i=>i.code===c&&i.reason===reason))r.issues.push({code:c,reason});};
+    const link=(prior,r,c)=>{add(r,c);prior.partners.push(r.key);r.partners.push(prior.key);};
+    for(const r of entries){
+      const [id,name,official,source,date,state,reason]=r.values;
+      const n=name.trim(),d=date.trim(),s=state.trim(),o=official.trim(),src=source.trim();
+      if(!id.trim())add(r,'REQUIRED_ID');
+      else if(ids.has(id.trim())){link(ids.get(id.trim()),r,'ID_DUP');}else ids.set(id.trim(),r);
+      if(!n)add(r,'REQUIRED_NAME');
+      const u=o?urlInfo(o):null;
+      if(officialRequired&&!o&&s==='確認済')add(r,'OFFICIAL_URL_REQUIRED');
+      else if(o&&!u)add(r,'OFFICIAL_URL_FORMAT');
+      if(!src)add(r,'SOURCE_REQUIRED');else if(!urlInfo(src))add(r,'SOURCE_URL_FORMAT');
+      if(!d)add(r,'DATE_REQUIRED');else if(!dateOK(d))add(r,'DATE_INVALID');else if(d>asOf)add(r,'DATE_FUTURE');
+      if(!statuses.includes(s))add(r,'STATUS_INVALID');
+      else if(s!=='確認済'&&!reason.trim())add(r,'REASON_REQUIRED');
+      else if(s==='確認済'&&reason.trim())add(r,'STATE_CONFLICT');
+      r.values.forEach((v,i)=>{if(unsafe(v))add(r,'FORMULA_RISK',fields[i]);});
+      if(n&&u){
+        const e=JSON.stringify([n,u.url]), v=JSON.stringify([nameNorm(n),u.host]);
+        if(exact.has(e)){link(exact.get(e),r,'DUP_EXACT');}
+        else if(nameNorm(n)&&variants.has(v)){link(variants.get(v),r,'DUP_VARIANT');}
+        else if(hosts.has(u.host)){const prior=hosts.get(u.host);r.notes.push('同じホストの別名称：'+prior.key+'（確認任意・同一と判定しない）');prior.notes.push('同じホストの別名称：'+r.key+'（確認任意・同一と判定しない）');}
+        if(!exact.has(e))exact.set(e,r);
+        if(nameNorm(n)&&!variants.has(v))variants.set(v,r);
+        if(!hosts.has(u.host))hosts.set(u.host,r);
+      }
+    }
+    const primary=entries.filter(r=>r.issues.length).length;
+    return {entries,primary,total:entries.length,clean:entries.length-primary,partnerOnly:entries.filter(r=>!r.issues.length&&r.partners.length).length,officialRequired};
+  }
+  function reportCsv(result){return csv([[...fields,...audit],...result.entries.map(r=>[...r.values,r.key,r.issues.map(i=>i.code).join(';'),r.issues.map(i=>i.reason).join(';'),r.partners.join(';'),r.notes.join(';')])]);}
+  function edit(records,key,values,history,now){
+    const r=records.find(x=>x.key===key);if(!r)throw Error('検査行が見つかりません');
+    if(values.length!==fields.length||values[0]!==r.values[0])throw Error('管理IDは変更できません');
+    const before=r.values.slice(),after=values.map(String);
+    if(JSON.stringify(before)!==JSON.stringify(after)){history.push({key,at:now,before,after});r.values=after;}
+  }
+  return {fields,audit,statuses,messages,parseCsv,importCsv,unsafe,safeCell,csv,dateOK,urlInfo,nameNorm,inspect,reportCsv,edit};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=Evidence;
+</script>
+<script>
+'use strict';
+const DEMO="管理ID,名称,公式URL,参照URL,確認日,確認状態,確認不能理由,備考\nD001,株式会社青空商事,https://sample01.example.invalid/,https://catalog.example.invalid/items/01,2026-12-20,確認済,,架空データ\nD002,株式会社山桜企画,https://sample02.example.invalid/,https://catalog.example.invalid/items/02,2026-12-20,確認済,,架空データ\nD003,株式会社川風電機,https://sample03.example.invalid/,https://catalog.example.invalid/items/03,2026-12-20,確認済,,架空データ\nD004,株式会社光海製作所,https://sample04.example.invalid/,https://catalog.example.invalid/items/04,2026-12-20,確認済,,架空データ\nD005,株式会社星雲文具,https://sample05.example.invalid/,https://catalog.example.invalid/items/05,2026-12-20,確認済,,架空データ\nD006,株式会社北森食品,https://sample06.example.invalid/,https://catalog.example.invalid/items/06,2026-12-20,確認済,,架空データ\nD007,株式会社月虹商会,https://sample07.example.invalid/,https://catalog.example.invalid/items/07,2026-12-20,確認済,,架空データ\nD008,株式会社若葉デザイン,https://sample08.example.invalid/,https://catalog.example.invalid/items/08,2026-12-20,確認済,,架空データ\nD009,株式会社白波工房,https://sample09.example.invalid/,https://catalog.example.invalid/items/09,2026-12-20,確認済,,架空データ\nD010,株式会社花丘物流,https://sample10.example.invalid/,https://catalog.example.invalid/items/10,2026-12-20,確認済,,架空データ\nD011,株式会社森泉研究所,https://sample11.example.invalid/,https://catalog.example.invalid/items/11,2026-12-20,確認済,,架空データ\nD012,株式会社東風印刷,https://sample12.example.invalid/,https://catalog.example.invalid/items/12,2026-12-20,確認済,,架空データ\nD013,株式会社秋空製品,https://sample13.example.invalid/,https://catalog.example.invalid/items/13,2026-12-20,確認済,,架空データ\nD014,株式会社海灯サービス,https://sample14.example.invalid/,https://catalog.example.invalid/items/14,2026-12-20,確認済,,架空データ\nD015,株式会社南星設備,https://sample15.example.invalid/,https://catalog.example.invalid/items/15,2026-12-20,確認済,,架空データ\nD016,株式会社銀河器材,https://sample16.example.invalid/,https://catalog.example.invalid/items/16,2026-12-20,確認済,,架空データ\nD017,株式会社草原衣料,https://sample17.example.invalid/,https://catalog.example.invalid/items/17,2026-12-20,確認済,,架空データ\nD018,株式会社虹橋販売,https://sample18.example.invalid/,https://catalog.example.invalid/items/18,2026-12-20,確認済,,架空データ\nD019,株式会社春川工具,https://sample19.example.invalid/,https://catalog.example.invalid/items/19,2026-12-20,確認済,,架空データ\nD020,株式会社空庭用品,https://sample20.example.invalid/,https://catalog.example.invalid/items/20,2026-12-20,確認済,,\"カンマ, 引用符\"\"、改行\nを含む架空メモ\"\nD021,株式会社青空商事,https://sample01.example.invalid/,https://catalog.example.invalid/items/01,2026-12-20,確認済,,架空データ\nD022,株式会社山桜企画,https://sample02.example.invalid/,https://catalog.example.invalid/items/02,2026-12-20,確認済,,架空データ\nD023,（株）川風 電機,https://sample03.example.invalid/,https://catalog.example.invalid/items/03,2026-12-20,確認済,,架空データ\nD024,光海製作所 （株）,https://sample04.example.invalid/,https://catalog.example.invalid/items/04,2026-12-20,確認済,,架空データ\nD025,,https://sample25.example.invalid/,https://catalog.example.invalid/items/25,2026-12-20,確認済,,架空データ\nD026,株式会社宵月商会,https//sample26.example.invalid/,https://catalog.example.invalid/items/26,2026-12-20,確認済,,架空データ\nD027,株式会社海風計器,https://sample27.example.invalid/,,2026-12-20,確認済,,架空データ\nD028,株式会社夏森企画,https://sample28.example.invalid/,https://catalog.example.invalid/items/28,2026-12-20,未確認,,架空データ\nD029,株式会社朝露製品,https://sample29.example.invalid/,https://catalog.example.invalid/items/29,2026-12-31,確認済,,架空データ\nD030,株式会社雲海商会,https://sample30.example.invalid/,https://catalog.example.invalid/items/30,2026-12-20,確認済,,=1+1\n";
+const $=id=>document.getElementById(id);
+let original=[], work=[], history=[], result=null, filter='issues', current=null, visible=30, label='';
+const jstToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+function showError(msg){$('error').textContent=msg;$('error').hidden=false;}
+function clearError(){$('error').hidden=true;$('error').textContent='';}
+function refresh(){try{clearError();result=Evidence.inspect(work,$('asof').value,{officialRequired:$('mode').value==='company'});render();}catch(e){showError(e.message);$('results').hidden=true;$('output').hidden=true;}}
+function loadCsv(data,name,base){
+  try{
+    const parsed=Evidence.importCsv(data);if(!parsed.length)throw Error('データ行がありません。見出しだけでは点検できません。');
+    original=structuredClone(parsed);work=structuredClone(parsed);history=[];filter='issues';visible=30;label=name;
+    if(base)$('asof').value=base;
+    refresh();$('status').textContent=name+'：'+work.length+'行 読込み済み';
+  }catch(e){showError(e.message+'（直前の読込みデータは変更していません）');}
+}
+function personTag(r){return r.issues.length?'要確認':r.partners.length?'相手タグ':'指摘なし';}
+function element(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+function render(){
+  $('results').hidden=false;$('output').hidden=false;
+  for(const [a,b] of [['total','total'],['primary','primary'],['clean','clean'],['partners','partnerOnly']])$(a).textContent=result[b];
+  $('result-hint').textContent=label+'｜基準日 '+$('asof').value+'｜'+($('mode').value==='company'?'企業向け':'商品・参照向け')+'｜自動削除なし';
+  const l=$('list');l.replaceChildren();
+  const items=result.entries.filter(r=>filter==='all'||(filter==='issues'&&r.issues.length)||(filter==='partners'&&!r.issues.length&&r.partners.length));
+  for(const r of items.slice(0,visible)){
+    const kind=r.issues.length?'bad':r.partners.length?'link':'';
+    const card=element('article','record '+kind);
+    card.append(element('span','pill '+kind,personTag(r)),element('h3','',r.values[1]||'（名称未入力）'),element('p','meta',r.key+' / '+(r.values[0]||'管理IDなし')+' · '+(r.values[5]||'状態なし')));
+    if(r.issues.length){const ul=element('ul','issues');for(const i of r.issues)ul.append(element('li','',i.reason));card.append(ul);}
+    if(r.partners.length)card.append(element('p','reason','関連候補：'+r.partners.join('、')));
+    if(r.notes.length)card.append(element('p','reason',r.notes.join(' / ')));
+    const b=element('button','','詳細・修正');b.type='button';b.addEventListener('click',()=>openEditor(r.key));card.append(b);l.append(card);
+  }
+  if(!items.length)l.append(element('p','hint','該当する行はありません。'));
+  $('page-info').textContent=items.length+'件中 '+Math.min(visible,items.length)+'件表示';
+  $('more').hidden=visible>=items.length;
+  document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
+  $('history-status').textContent='履歴 '+history.length+' 件｜原本 '+original.length+' 行・作業版 '+work.length+' 行';
+}
+function download(name,data,mime){
+  const url=URL.createObjectURL(new Blob([data],{type:mime}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function openEditor(key){
+  current=key;const r=result.entries.find(r=>r.key===key);$('edit-title').textContent='確認・修正 '+key;
+  $('edit-detail').replaceChildren(element('p','',r.issues.length?r.issues.map(i=>i.reason).join('／'):'形式上の指摘なし'),element('p','',r.partners.length?'関連候補：'+r.partners.join('、'):'関連候補なし'));
+  const box=$('edit-fields');box.replaceChildren();
+  Evidence.fields.forEach((f,i)=>{
+    const wrap=element('label','field',f);
+    const input=element(i===6||i===7?'textarea':'input');input.id='edit-'+i;input.value=r.values[i];input.readOnly=i===0;if(i===0)input.setAttribute('aria-readonly','true');wrap.append(input);box.append(wrap);
+  });
+  $('editor').showModal();
+}
+$('demo').addEventListener('click',()=>{$('mode').value='company';loadCsv(DEMO,'架空の見本','2026-12-28');});
+$('template').addEventListener('click',()=>download('research-template.csv',Evidence.csv([Evidence.fields]),'text/csv;charset=utf-8'));
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>5000000)throw Error('ファイルは5MB以内で指定してください');const s=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());loadCsv(s,f.name,jstToday());}catch(e){showError('読込み不可：'+e.message+'。UTF-8 CSVを指定してください。');}finally{e.target.value='';}});
+$('parse').addEventListener('click',()=>loadCsv($('paste').value,'貼り付けたCSV',jstToday()));
+$('asof').addEventListener('change',()=>{if(work.length)refresh();});
+$('mode').addEventListener('change',()=>{if(work.length)refresh();});
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;visible=30;render();}));
+$('more').addEventListener('click',()=>{visible+=30;render();});
+$('save').addEventListener('click',()=>{try{const values=Evidence.fields.map((_,i)=>$('edit-'+i).value);Evidence.edit(work,current,values,history,new Date().toISOString());$('editor').close();refresh();}catch(e){showError(e.message);}});
+for(const id of ['close','cancel'])$(id).addEventListener('click',()=>$('editor').close());
+$('reset').addEventListener('click',()=>{work=structuredClone(original);history.push({at:new Date().toISOString(),action:'restore-original'});visible=30;refresh();});
+$('export').addEventListener('click',()=>download('research-check-result.csv',Evidence.reportCsv(result),'text/csv;charset=utf-8'));
+$('history').addEventListener('click',()=>download('research-check-history.json',JSON.stringify({schema:2,pointInTime:$('asof').value,mode:$('mode').value,history,original:original.length,working:work.length,notice:'原本のファイルは未変更。履歴には修正前後の値が含まれるので管理には注意。'},null,2),'application/json;charset=utf-8'));
+</script></body></html>

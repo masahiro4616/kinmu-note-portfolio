@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),fs=require('fs'),E=require('../engine.js');
+const rows=E.importCsv(fs.readFileSync(__dirname+'/final-check.csv','utf8'));const reference=E.inspect(rows,'2026-12-28',{officialRequired:false});
+const expected=[[],[],['SOURCE_REQUIRED'],[],['SOURCE_URL_FORMAT'],['DATE_INVALID'],['FORMULA_RISK'],['REASON_REQUIRED']];
+assert.deepEqual(reference.entries.map(r=>r.issues.map(i=>i.code)),expected);
+assert.equal(reference.primary,5);assert.equal(reference.total,8);assert.equal(reference.partnerOnly,0);
+assert.deepEqual(reference.entries.slice(0,2).map(x=>x.partners),[[],[]]);
+const ex=E.reportCsv(reference);
+assert.ok(E.importCsv(ex)[6].values[7].startsWith("'="));
+assert.equal(E.importCsv(ex).length,8);
+assert.equal(E.importCsv(ex)[0].values[7],'メーカー, 色青');
+const strict=E.inspect(rows,'2026-12-28');
+assert.deepEqual(strict.entries[0].issues.map(i=>i.code),['OFFICIAL_URL_REQUIRED']);
+assert.deepEqual(strict.entries[1].issues.map(i=>i.code),['OFFICIAL_URL_REQUIRED']);
+fs.writeFileSync(__dirname+'/final-check-result.json',JSON.stringify({expected,reference,strictPrimary:strict.primary},null,2));console.log('PASS independent 8 rows: 5 flagged, 3 allowed; product colors stay separate, source mandatory, invalid date and formula guarded, quoted comma and 8 rows survive export, enterprise strict unchanged');

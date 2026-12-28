@@ -1,0 +1,239 @@
+{
+  "entries": [
+    {
+      "key": "R0001",
+      "values": [
+        "E01",
+        "架空つばき",
+        "https://example.com/tsubaki",
+        "https://example.org/exhibit/E01",
+        "2026-12-28",
+        "確認済",
+        "",
+        "001 公式サイト"
+      ],
+      "issues": [],
+      "partners": [],
+      "notes": []
+    },
+    {
+      "key": "R0002",
+      "values": [
+        "E02",
+        "架空あおい",
+        "",
+        "https://example.org/exhibit/E02",
+        "2026-12-28",
+        "公式サイト不明",
+        "公式サイト不明",
+        "002"
+      ],
+      "issues": [],
+      "partners": [],
+      "notes": []
+    },
+    {
+      "key": "R0003",
+      "values": [
+        "E03",
+        "架空かえで",
+        "",
+        "https://example.org/exhibit/E03",
+        "2026-12-28",
+        "掲載なし",
+        "掲載なし",
+        "003"
+      ],
+      "issues": [],
+      "partners": [],
+      "notes": []
+    },
+    {
+      "key": "R0004",
+      "values": [
+        "E04",
+        "架空すみれ",
+        "",
+        "https://example.org/exhibit/E04",
+        "2026-02-30",
+        "確認済",
+        "",
+        "004 棚"
+      ],
+      "issues": [
+        {
+          "code": "DATE_INVALID",
+          "reason": "確認日の形式・日付を確認"
+        }
+      ],
+      "partners": [],
+      "notes": []
+    },
+    {
+      "key": "R0005",
+      "values": [
+        "E05",
+        "架空さくら",
+        "",
+        "",
+        "2026-12-28",
+        "確認済",
+        "",
+        "005 チェア"
+      ],
+      "issues": [
+        {
+          "code": "SOURCE_REQUIRED",
+          "reason": "参照URLが空欄"
+        }
+      ],
+      "partners": [],
+      "notes": []
+    },
+    {
+      "key": "R0006",
+      "values": [
+        "E06",
+        "架空うめ",
+        "",
+        "",
+        "2026-12-28",
+        "掲載なし",
+        "掲載なし",
+        "006"
+      ],
+      "issues": [
+        {
+          "code": "SOURCE_REQUIRED",
+          "reason": "参照URLが空欄"
+        }
+      ],
+      "partners": [],
+      "notes": []
+    },
+    {
+      "key": "R0007",
+      "values": [
+        "P07",
+        "架空チェア青",
+        "",
+        "https://example.org/item/family",
+        "2026-12-28",
+        "確認済",
+        "",
+        "007 価格2500"
+      ],
+      "issues": [],
+      "partners": [
+        "R0009"
+      ],
+      "notes": []
+    },
+    {
+      "key": "R0008",
+      "values": [
+        "P08",
+        "架空チェア赤",
+        "",
+        "https://example.org/item/family",
+        "2026-12-28",
+        "確認済",
+        "",
+        "008 価格2700"
+      ],
+      "issues": [],
+      "partners": [],
+      "notes": []
+    },
+    {
+      "key": "R0009",
+      "values": [
+        "P07",
+        "架空チェア青",
+        "",
+        "https://example.org/item/family",
+        "2026-12-28",
+        "確認済",
+        "",
+        "009 価格2500"
+      ],
+      "issues": [
+        {
+          "code": "ID_DUP",
+          "reason": "管理IDが重複"
+        }
+      ],
+      "partners": [
+        "R0007"
+      ],
+      "notes": []
+    },
+    {
+      "key": "R0010",
+      "values": [
+        "E10",
+        "架空まつ",
+        "",
+        "https://example.org/exhibit/E10",
+        "2026-12-29",
+        "確認済",
+        "",
+        "010 机"
+      ],
+      "issues": [
+        {
+          "code": "DATE_FUTURE",
+          "reason": "確認日が基準日より未来"
+        }
+      ],
+      "partners": [],
+      "notes": []
+    },
+    {
+      "key": "R0011",
+      "values": [
+        "E11",
+        "架空ゆり",
+        "",
+        "",
+        "2026-12-28",
+        "掲載なし",
+        "",
+        "011"
+      ],
+      "issues": [
+        {
+          "code": "SOURCE_REQUIRED",
+          "reason": "参照URLが空欄"
+        },
+        {
+          "code": "REASON_REQUIRED",
+          "reason": "未確認等の理由が空欄"
+        }
+      ],
+      "partners": [],
+      "notes": []
+    },
+    {
+      "key": "R0012",
+      "values": [
+        "E12",
+        "架空ききょう",
+        "",
+        "https://example.org/exhibit/E12",
+        "2026-12-28",
+        "確認済",
+        "",
+        "012 棚, 小型"
+      ],
+      "issues": [],
+      "partners": [],
+      "notes": []
+    }
+  ],
+  "primary": 6,
+  "total": 12,
+  "clean": 6,
+  "partnerOnly": 1,
+  "officialRequired": false
+}
