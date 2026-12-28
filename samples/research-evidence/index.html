@@ -25,10 +25,11 @@
 <div class="stats" aria-live="polite"><div class="stat"><b id="total">0</b><span>全データ行</span></div><div class="stat alert"><b id="primary">0</b><span>指摘あり</span></div><div class="stat good"><b id="clean">0</b><span>指摘なし（形式）</span></div><div class="stat"><b id="partners">0</b><span>相手タグのみ（指摘なし内）</span></div></div>
 <div class="boxed"><p><strong>重複候補</strong>は、先に現れた行を「相手タグ」、後から現れた行を「要確認」として表示します。先行行の正しさや同一企業とは断定しません。</p><p>指摘がなくても、URLの内容・名称・価格が真実であることは証明していません。</p></div>
 <div class="filters"><button data-filter="issues" aria-pressed="true">要確認</button><button data-filter="partners" aria-pressed="false">相手タグ</button><button data-filter="all" aria-pressed="false">すべて</button></div><div id="list" class="card-list"></div><p id="page-info" class="hint"></p><button id="more" hidden>続きを表示</button></section>
-<section class="section" id="output" hidden><h2>3. 出力する</h2><p class="hint">全行を検査結果とともに保存。危険な式の先頭には「'」を付け、表計算ソフトの式実行を防ぐ補助策を取ります。原本のファイルは変更しません。</p><div class="actions"><button id="export" class="primary">検査結果CSVを保存</button><button id="history">確認・修正履歴JSONを保存</button><button id="reset">原本の状態に戻す</button></div><p class="hint" id="history-status">修正 0 件</p></section>
+<section class="section" id="output" hidden><h2>3. 出力する</h2><p class="hint">全行を検査結果とともに保存。危険な式の先頭には「'」を付け、表計算ソフトの式実行を防ぐ補助策を取ります。原本のファイルは変更しません。Excelで開くときは「データ → テキストまたはCSVから」で管理IDを文字列に設定してください（先頭の0を保持するため）。</p><div class="actions"><button id="export" class="primary">検査結果CSVを保存</button><button id="working">作業版CSVを保存（再点検用）</button><button id="history">確認・修正履歴JSONを保存</button><button id="reset">原本の状態に戻す</button></div><p class="hint" id="history-status">修正 0 件</p></section>
 <p class="footer">自主制作MVP｜全事例は架空。業務利用時は作業条件と情報管理ルールを確認してください。検査は形式・候補の提示のみ。UTF-8以外の文字コードは未対応。再読み込みで画面内データが失われます。</p>
 </main>
 <dialog id="editor" aria-labelledby="edit-title"><div class="dialog-head"><h2 id="edit-title">確認・修正</h2><button id="close" aria-label="閉じる">閉じる</button></div><div id="edit-detail" class="boxed"></div><div id="edit-fields"></div><div class="dialog-foot"><button id="save" class="primary">修正を反映して再点検</button><button id="cancel">変更せず閉じる</button></div></dialog>
+<dialog id="replace-dialog" aria-labelledby="replace-title"><h2 id="replace-title">修正中のデータがあります</h2><p id="replace-message"></p><p class="hint">別データへの入替では作業中の表・履歴が消えます。作業版CSVは再読込できます。保存先を確認してから入れ替えてください。</p><div class="dialog-foot"><button class="primary" id="replace-save">作業版CSVを保存（画面を維持）</button><button id="replace-history">履歴JSONを保存</button><button id="replace-confirm">入れ替える</button><button id="replace-cancel">キャンセル</button></div><p id="replace-status" role="status"></p></dialog>
 <script>/* Browser + Node compatible, pure local format checker. */
 const Evidence = (() => {
   'use strict';
@@ -137,21 +138,36 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Evidence;
 </script>
 <script>
 'use strict';
-const DEMO="管理ID,名称,公式URL,参照URL,確認日,確認状態,確認不能理由,備考\nD001,株式会社青空商事,https://sample01.example.invalid/,https://catalog.example.invalid/items/01,2026-12-20,確認済,,架空データ\nD002,株式会社山桜企画,https://sample02.example.invalid/,https://catalog.example.invalid/items/02,2026-12-20,確認済,,架空データ\nD003,株式会社川風電機,https://sample03.example.invalid/,https://catalog.example.invalid/items/03,2026-12-20,確認済,,架空データ\nD004,株式会社光海製作所,https://sample04.example.invalid/,https://catalog.example.invalid/items/04,2026-12-20,確認済,,架空データ\nD005,株式会社星雲文具,https://sample05.example.invalid/,https://catalog.example.invalid/items/05,2026-12-20,確認済,,架空データ\nD006,株式会社北森食品,https://sample06.example.invalid/,https://catalog.example.invalid/items/06,2026-12-20,確認済,,架空データ\nD007,株式会社月虹商会,https://sample07.example.invalid/,https://catalog.example.invalid/items/07,2026-12-20,確認済,,架空データ\nD008,株式会社若葉デザイン,https://sample08.example.invalid/,https://catalog.example.invalid/items/08,2026-12-20,確認済,,架空データ\nD009,株式会社白波工房,https://sample09.example.invalid/,https://catalog.example.invalid/items/09,2026-12-20,確認済,,架空データ\nD010,株式会社花丘物流,https://sample10.example.invalid/,https://catalog.example.invalid/items/10,2026-12-20,確認済,,架空データ\nD011,株式会社森泉研究所,https://sample11.example.invalid/,https://catalog.example.invalid/items/11,2026-12-20,確認済,,架空データ\nD012,株式会社東風印刷,https://sample12.example.invalid/,https://catalog.example.invalid/items/12,2026-12-20,確認済,,架空データ\nD013,株式会社秋空製品,https://sample13.example.invalid/,https://catalog.example.invalid/items/13,2026-12-20,確認済,,架空データ\nD014,株式会社海灯サービス,https://sample14.example.invalid/,https://catalog.example.invalid/items/14,2026-12-20,確認済,,架空データ\nD015,株式会社南星設備,https://sample15.example.invalid/,https://catalog.example.invalid/items/15,2026-12-20,確認済,,架空データ\nD016,株式会社銀河器材,https://sample16.example.invalid/,https://catalog.example.invalid/items/16,2026-12-20,確認済,,架空データ\nD017,株式会社草原衣料,https://sample17.example.invalid/,https://catalog.example.invalid/items/17,2026-12-20,確認済,,架空データ\nD018,株式会社虹橋販売,https://sample18.example.invalid/,https://catalog.example.invalid/items/18,2026-12-20,確認済,,架空データ\nD019,株式会社春川工具,https://sample19.example.invalid/,https://catalog.example.invalid/items/19,2026-12-20,確認済,,架空データ\nD020,株式会社空庭用品,https://sample20.example.invalid/,https://catalog.example.invalid/items/20,2026-12-20,確認済,,\"カンマ, 引用符\"\"、改行\nを含む架空メモ\"\nD021,株式会社青空商事,https://sample01.example.invalid/,https://catalog.example.invalid/items/01,2026-12-20,確認済,,架空データ\nD022,株式会社山桜企画,https://sample02.example.invalid/,https://catalog.example.invalid/items/02,2026-12-20,確認済,,架空データ\nD023,（株）川風 電機,https://sample03.example.invalid/,https://catalog.example.invalid/items/03,2026-12-20,確認済,,架空データ\nD024,光海製作所 （株）,https://sample04.example.invalid/,https://catalog.example.invalid/items/04,2026-12-20,確認済,,架空データ\nD025,,https://sample25.example.invalid/,https://catalog.example.invalid/items/25,2026-12-20,確認済,,架空データ\nD026,株式会社宵月商会,https//sample26.example.invalid/,https://catalog.example.invalid/items/26,2026-12-20,確認済,,架空データ\nD027,株式会社海風計器,https://sample27.example.invalid/,,2026-12-20,確認済,,架空データ\nD028,株式会社夏森企画,https://sample28.example.invalid/,https://catalog.example.invalid/items/28,2026-12-20,未確認,,架空データ\nD029,株式会社朝露製品,https://sample29.example.invalid/,https://catalog.example.invalid/items/29,2026-12-31,確認済,,架空データ\nD030,株式会社雲海商会,https://sample30.example.invalid/,https://catalog.example.invalid/items/30,2026-12-20,確認済,,=1+1\n";
+const DEMO="﻿管理ID,名称,公式URL,参照URL,確認日,確認状態,確認不能理由,備考\nD001,株式会社青空商事,https://sample01.example.invalid/,https://catalog.example.invalid/items/01,2026-12-20,確認済,,架空データ\nD002,株式会社山桜企画,https://sample02.example.invalid/,https://catalog.example.invalid/items/02,2026-12-20,確認済,,架空データ\nD003,株式会社川風電機,https://sample03.example.invalid/,https://catalog.example.invalid/items/03,2026-12-20,確認済,,架空データ\nD004,株式会社光海製作所,https://sample04.example.invalid/,https://catalog.example.invalid/items/04,2026-12-20,確認済,,架空データ\nD005,株式会社星雲文具,https://sample05.example.invalid/,https://catalog.example.invalid/items/05,2026-12-20,確認済,,架空データ\nD006,株式会社北森食品,https://sample06.example.invalid/,https://catalog.example.invalid/items/06,2026-12-20,確認済,,架空データ\nD007,株式会社月虹商会,https://sample07.example.invalid/,https://catalog.example.invalid/items/07,2026-12-20,確認済,,架空データ\nD008,株式会社若葉デザイン,https://sample08.example.invalid/,https://catalog.example.invalid/items/08,2026-12-20,確認済,,架空データ\nD009,株式会社白波工房,https://sample09.example.invalid/,https://catalog.example.invalid/items/09,2026-12-20,確認済,,架空データ\nD010,株式会社花丘物流,https://sample10.example.invalid/,https://catalog.example.invalid/items/10,2026-12-20,確認済,,架空データ\nD011,株式会社森泉研究所,https://sample11.example.invalid/,https://catalog.example.invalid/items/11,2026-12-20,確認済,,架空データ\nD012,株式会社東風印刷,https://sample12.example.invalid/,https://catalog.example.invalid/items/12,2026-12-20,確認済,,架空データ\nD013,株式会社秋空製品,https://sample13.example.invalid/,https://catalog.example.invalid/items/13,2026-12-20,確認済,,架空データ\nD014,株式会社海灯サービス,https://sample14.example.invalid/,https://catalog.example.invalid/items/14,2026-12-20,確認済,,架空データ\nD015,株式会社南星設備,https://sample15.example.invalid/,https://catalog.example.invalid/items/15,2026-12-20,確認済,,架空データ\nD016,株式会社銀河器材,https://sample16.example.invalid/,https://catalog.example.invalid/items/16,2026-12-20,確認済,,架空データ\nD017,株式会社草原衣料,https://sample17.example.invalid/,https://catalog.example.invalid/items/17,2026-12-20,確認済,,架空データ\nD018,株式会社虹橋販売,https://sample18.example.invalid/,https://catalog.example.invalid/items/18,2026-12-20,確認済,,架空データ\nD019,株式会社春川工具,https://sample19.example.invalid/,https://catalog.example.invalid/items/19,2026-12-20,確認済,,架空データ\nD020,株式会社空庭用品,https://sample20.example.invalid/,https://catalog.example.invalid/items/20,2026-12-20,確認済,,\"カンマ, 引用符\"\"、改行\nを含む架空メモ\"\nD021,株式会社青空商事,https://sample01.example.invalid/,https://catalog.example.invalid/items/01,2026-12-20,確認済,,架空データ\nD022,株式会社山桜企画,https://sample02.example.invalid/,https://catalog.example.invalid/items/02,2026-12-20,確認済,,架空データ\nD023,（株）川風 電機,https://sample03.example.invalid/,https://catalog.example.invalid/items/03,2026-12-20,確認済,,架空データ\nD024,光海製作所 （株）,https://sample04.example.invalid/,https://catalog.example.invalid/items/04,2026-12-20,確認済,,架空データ\nD025,,https://sample25.example.invalid/,https://catalog.example.invalid/items/25,2026-12-20,確認済,,架空データ\nD026,株式会社宵月商会,https//sample26.example.invalid/,https://catalog.example.invalid/items/26,2026-12-20,確認済,,架空データ\nD027,株式会社海風計器,https://sample27.example.invalid/,,2026-12-20,確認済,,架空データ\nD028,株式会社夏森企画,https://sample28.example.invalid/,https://catalog.example.invalid/items/28,2026-12-20,未確認,,架空データ\nD029,株式会社朝露製品,https://sample29.example.invalid/,https://catalog.example.invalid/items/29,2026-12-31,確認済,,架空データ\nD030,株式会社雲海商会,https://sample30.example.invalid/,https://catalog.example.invalid/items/30,2026-12-20,確認済,,=1+1\n";
 const $=id=>document.getElementById(id);
-let original=[], work=[], history=[], result=null, filter='issues', current=null, visible=30, label='';
+let original=[], work=[], history=[], result=null, filter='issues', current=null, visible=30, label='', pending=null;
 const jstToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 function showError(msg){$('error').textContent=msg;$('error').hidden=false;}
 function clearError(){$('error').hidden=true;$('error').textContent='';}
 function refresh(){try{clearError();result=Evidence.inspect(work,$('asof').value,{officialRequired:$('mode').value==='company'});render();}catch(e){showError(e.message);$('results').hidden=true;$('output').hidden=true;}}
-function loadCsv(data,name,base){
+function replaceData(parsed,name,base,mode){
+  original=structuredClone(parsed);work=structuredClone(parsed);history=[];filter='issues';visible=30;label=name;
+  if(base)$('asof').value=base;
+  if(mode)$('mode').value=mode;
+  refresh();$('status').textContent=name+'：'+work.length+'行 読込み済み';
+}
+function guardedReplace(action,description){
+  if(!history.length){action();return;}
+  pending=action;
+  $('replace-message').textContent=description;
+  $('replace-status').textContent='';
+  $('replace-dialog').showModal();
+}
+function loadCsv(data,name,base,mode){
   try{
     const parsed=Evidence.importCsv(data);if(!parsed.length)throw Error('データ行がありません。見出しだけでは点検できません。');
-    original=structuredClone(parsed);work=structuredClone(parsed);history=[];filter='issues';visible=30;label=name;
-    if(base)$('asof').value=base;
-    refresh();$('status').textContent=name+'：'+work.length+'行 読込み済み';
+    guardedReplace(()=>replaceData(parsed,name,base,mode),'「'+name+'」を読み込みます。');
   }catch(e){showError(e.message+'（直前の読込みデータは変更していません）');}
 }
+function saveWorking(){download('research-working-copy.csv',Evidence.csv([Evidence.fields,...work.map(r=>r.values)]),'text/csv;charset=utf-8');}
+function saveHistory(){download('research-check-history.json',JSON.stringify({schema:2,pointInTime:$('asof').value,mode:$('mode').value,history,original:original.length,working:work.length,notice:'原本のファイルは未変更。履歴には修正前後の値が含まれるので管理には注意。'},null,2),'application/json;charset=utf-8');}
+function idNeed(r){return r.issues.some(i=>['ID_DUP','REQUIRED_ID'].includes(i.code));}
+const idHelp='管理IDは画面では変更できません。作業版CSVを保存してコピーのIDを直し、再読込みしてください。原本は残してください。';
 function personTag(r){return r.issues.length?'要確認':r.partners.length?'相手タグ':'指摘なし';}
 function element(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
 function render(){
@@ -165,6 +181,7 @@ function render(){
     const card=element('article','record '+kind);
     card.append(element('span','pill '+kind,personTag(r)),element('h3','',r.values[1]||'（名称未入力）'),element('p','meta',r.key+' / '+(r.values[0]||'管理IDなし')+' · '+(r.values[5]||'状態なし')));
     if(r.issues.length){const ul=element('ul','issues');for(const i of r.issues)ul.append(element('li','',i.reason));card.append(ul);}
+    if(idNeed(r))card.append(element('p','reason',idHelp));
     if(r.partners.length)card.append(element('p','reason','関連候補：'+r.partners.join('、')));
     if(r.notes.length)card.append(element('p','reason',r.notes.join(' / ')));
     const b=element('button','','詳細・修正');b.type='button';b.addEventListener('click',()=>openEditor(r.key));card.append(b);l.append(card);
@@ -181,6 +198,7 @@ function download(name,data,mime){
 function openEditor(key){
   current=key;const r=result.entries.find(r=>r.key===key);$('edit-title').textContent='確認・修正 '+key;
   $('edit-detail').replaceChildren(element('p','',r.issues.length?r.issues.map(i=>i.reason).join('／'):'形式上の指摘なし'),element('p','',r.partners.length?'関連候補：'+r.partners.join('、'):'関連候補なし'));
+  if(idNeed(r))$('edit-detail').append(element('p','reason',idHelp));
   const box=$('edit-fields');box.replaceChildren();
   Evidence.fields.forEach((f,i)=>{
     const wrap=element('label','field',f);
@@ -188,7 +206,7 @@ function openEditor(key){
   });
   $('editor').showModal();
 }
-$('demo').addEventListener('click',()=>{$('mode').value='company';loadCsv(DEMO,'架空の見本','2026-12-28');});
+$('demo').addEventListener('click',()=>loadCsv(DEMO,'架空の見本','2026-12-28','company'));
 $('template').addEventListener('click',()=>download('research-template.csv',Evidence.csv([Evidence.fields]),'text/csv;charset=utf-8'));
 $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>5000000)throw Error('ファイルは5MB以内で指定してください');const s=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());loadCsv(s,f.name,jstToday());}catch(e){showError('読込み不可：'+e.message+'。UTF-8 CSVを指定してください。');}finally{e.target.value='';}});
 $('parse').addEventListener('click',()=>loadCsv($('paste').value,'貼り付けたCSV',jstToday()));
@@ -198,7 +216,14 @@ document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click'
 $('more').addEventListener('click',()=>{visible+=30;render();});
 $('save').addEventListener('click',()=>{try{const values=Evidence.fields.map((_,i)=>$('edit-'+i).value);Evidence.edit(work,current,values,history,new Date().toISOString());$('editor').close();refresh();}catch(e){showError(e.message);}});
 for(const id of ['close','cancel'])$(id).addEventListener('click',()=>$('editor').close());
-$('reset').addEventListener('click',()=>{work=structuredClone(original);history.push({at:new Date().toISOString(),action:'restore-original'});visible=30;refresh();});
+$('reset').addEventListener('click',()=>guardedReplace(()=>{work=structuredClone(original);history.push({at:new Date().toISOString(),action:'restore-original'});visible=30;refresh();},'原本の状態に戻します。これまでの履歴は保持されますが、作業版の修正は戻ります。'));
 $('export').addEventListener('click',()=>download('research-check-result.csv',Evidence.reportCsv(result),'text/csv;charset=utf-8'));
-$('history').addEventListener('click',()=>download('research-check-history.json',JSON.stringify({schema:2,pointInTime:$('asof').value,mode:$('mode').value,history,original:original.length,working:work.length,notice:'原本のファイルは未変更。履歴には修正前後の値が含まれるので管理には注意。'},null,2),'application/json;charset=utf-8'));
+$('history').addEventListener('click',saveHistory);
+$('working').addEventListener('click',saveWorking);
+$('replace-save').addEventListener('click',()=>{saveWorking();$('replace-status').textContent='作業版CSVの保存を開始しました。ダウンロード先を確認してください。まだ入替していません。';});
+$('replace-history').addEventListener('click',()=>{saveHistory();$('replace-status').textContent='履歴JSONの保存を開始しました。ダウンロード先を確認してください。';});
+$('replace-confirm').addEventListener('click',()=>{const action=pending;pending=null;$('replace-dialog').close();if(action)action();});
+$('replace-cancel').addEventListener('click',()=>{pending=null;$('replace-dialog').close();});
+$('replace-dialog').addEventListener('cancel',()=>{pending=null;});
+window.addEventListener('beforeunload',e=>{if(history.length){e.preventDefault();e.returnValue='';}});
 </script></body></html>

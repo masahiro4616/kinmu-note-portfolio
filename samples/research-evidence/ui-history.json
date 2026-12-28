@@ -1,0 +1,34 @@
+{
+  "schema": 2,
+  "pointInTime": "2026-12-28",
+  "mode": "company",
+  "history": [
+    {
+      "key": "R0001",
+      "at": "2026-12-28T08:34:41.550Z",
+      "before": [
+        "0001",
+        "架空A",
+        "https://a.example.test",
+        "",
+        "2026-12-28",
+        "確認済",
+        "",
+        ""
+      ],
+      "after": [
+        "0001",
+        "架空A",
+        "https://a.example.test",
+        "https://a.example.test/ref",
+        "2026-12-28",
+        "確認済",
+        "",
+        ""
+      ]
+    }
+  ],
+  "original": 2,
+  "working": 2,
+  "notice": "原本のファイルは未変更。履歴には修正前後の値が含まれるので管理には注意。"
+}
